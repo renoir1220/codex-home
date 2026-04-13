@@ -1,0 +1,106 @@
+{
+  "repos": [
+    {
+      "name": "superpowers",
+      "repo": "https://github.com/obra/superpowers.git",
+      "branch": "main",
+      "cloneTo": "%USERPROFILE%\\.codex\\superpowers",
+      "currentCommit": "917e5f53b16b115b70a3a355ed5f4993b9f8b73d",
+      "links": [
+        {
+          "source": "skills",
+          "target": "%USERPROFILE%\\.agents\\skills\\superpowers"
+        }
+      ]
+    },
+    {
+      "name": "impeccable",
+      "repo": "https://github.com/pbakaus/impeccable.git",
+      "branch": "main",
+      "cloneTo": "%USERPROFILE%\\.codex\\vendor\\impeccable",
+      "currentCommit": "00d485659af82982aef0328d0419c49a2716d123",
+      "links": [
+        {
+          "source": ".codex\\skills\\impeccable",
+          "target": "%USERPROFILE%\\.codex\\skills\\impeccable"
+        },
+        {
+          "source": ".codex\\skills\\shape",
+          "target": "%USERPROFILE%\\.codex\\skills\\shape"
+        },
+        {
+          "source": ".codex\\skills\\layout",
+          "target": "%USERPROFILE%\\.codex\\skills\\layout"
+        },
+        {
+          "source": ".codex\\skills\\adapt",
+          "target": "%USERPROFILE%\\.codex\\skills\\adapt"
+        },
+        {
+          "source": ".codex\\skills\\animate",
+          "target": "%USERPROFILE%\\.codex\\skills\\animate"
+        },
+        {
+          "source": ".codex\\skills\\audit",
+          "target": "%USERPROFILE%\\.codex\\skills\\audit"
+        },
+        {
+          "source": ".codex\\skills\\bolder",
+          "target": "%USERPROFILE%\\.codex\\skills\\bolder"
+        },
+        {
+          "source": ".codex\\skills\\clarify",
+          "target": "%USERPROFILE%\\.codex\\skills\\clarify"
+        },
+        {
+          "source": ".codex\\skills\\colorize",
+          "target": "%USERPROFILE%\\.codex\\skills\\colorize"
+        },
+        {
+          "source": ".codex\\skills\\critique",
+          "target": "%USERPROFILE%\\.codex\\skills\\critique"
+        },
+        {
+          "source": ".codex\\skills\\delight",
+          "target": "%USERPROFILE%\\.codex\\skills\\delight"
+        },
+        {
+          "source": ".codex\\skills\\distill",
+          "target": "%USERPROFILE%\\.codex\\skills\\distill"
+        },
+        {
+          "source": ".codex\\skills\\harden",
+          "target": "%USERPROFILE%\\.codex\\skills\\harden"
+        },
+        {
+          "source": ".codex\\skills\\optimize",
+          "target": "%USERPROFILE%\\.codex\\skills\\optimize"
+        },
+        {
+          "source": ".codex\\skills\\overdrive",
+          "target": "%USERPROFILE%\\.codex\\skills\\overdrive"
+        },
+        {
+          "source": ".codex\\skills\\polish",
+          "target": "%USERPROFILE%\\.codex\\skills\\polish"
+        },
+        {
+          "source": ".codex\\skills\\quieter",
+          "target": "%USERPROFILE%\\.codex\\skills\\quieter"
+        },
+        {
+          "source": ".codex\\skills\\typeset",
+          "target": "%USERPROFILE%\\.codex\\skills\\typeset"
+        }
+      ]
+    },
+    {
+      "name": "vercel-react-best-practices",
+      "repo": "https://github.com/koesnuj/vercel-react-best-practices.git",
+      "branch": "main",
+      "cloneTo": "%USERPROFILE%\\.codex\\skills\\vercel-react-best-practices",
+      "currentCommit": "431b196ad7d12a0867a4af2cb9d7b8548f16e102",
+      "links": []
+    }
+  ]
+}
