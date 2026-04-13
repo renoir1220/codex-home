@@ -1,21 +1,14 @@
 # codex-home
 
-这是我用来同步 Codex 非官方 skills 配置的仓库。
+这是我用来同步个人 Codex skills 配置的仓库。
 
-它不保存第三方 skill 的源码，只保存这套配置本身：装哪些、从哪里装、装到哪里，以及怎么一键恢复。
+这里记录我常用的第三方 skills 来源、安装位置和同步脚本，方便在新电脑上快速恢复同一套环境。
 
-## 管什么
-
-目前管理这几个第三方来源：
+## 当前收录
 
 - `superpowers`
 - `impeccable`
 - `vercel-react-best-practices`
-
-不管理这些内容：
-
-- Codex 官方自带 skills
-- OpenAI curated skills
 
 ## 快速用法
 
