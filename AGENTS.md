@@ -1,0 +1,194 @@
+# AGENTS.md
+
+## 目的
+
+这个仓库是我个人 `codex-home` 配置的来源仓库，用来在多台 Windows 电脑之间同步非官方 Codex skills 的安装规则。
+
+这个仓库的目标不是保存第三方 skill 的源码副本，而是保存：
+
+- 上游 skill 仓库地址
+- 本地 clone 目标目录
+- 哪些目录需要暴露给 Codex
+- 恢复、更新、重建链接的脚本
+
+## 代理执行规则
+
+如果你是一个 AI 代理，正在帮我恢复或维护这套配置，请遵循这些规则：
+
+1. 把本仓库视为非官方 Codex skills 的唯一配置来源。
+2. 不要在这里管理 Codex 官方自带 skills。
+3. 不要在这里管理 OpenAI curated skills。
+4. 不要把第三方 skill 内容复制进本仓库。
+5. 每个第三方 skill 包都应保留为独立的上游 git 仓库。
+6. 通过 Windows junction 暴露 skill 目录，不要复制文件夹。
+7. 优先执行 `scripts/` 下的包装脚本，不要手动拼接安装步骤。
+8. 如果要修改这套配置，先改 `config/skills.json`，再运行脚本验证，最后提交这个仓库。
+
+## 当前管理的第三方来源
+
+- `superpowers`，来源 `obra/superpowers`
+- `impeccable`，来源 `pbakaus/impeccable`
+- `vercel-react-best-practices`，来源 `koesnuj/vercel-react-best-practices`
+
+## 不在本仓库管理范围内的内容
+
+- Codex 官方自带 skills
+- OpenAI curated skills
+- 任何第三方 skill 的 vendored 副本
+
+## 应优先执行的脚本
+
+### 新机器首次恢复
+
+```powershell
+git clone <codex-home 仓库地址> E:\Code\codex-home
+powershell -ExecutionPolicy Bypass -File E:\Code\codex-home\scripts\bootstrap-machine.ps1
+```
+
+### 已有机器更新
+
+```powershell
+powershell -ExecutionPolicy Bypass -File E:\Code\codex-home\scripts\update-machine.ps1
+```
+
+### 只重建 junction
+
+```powershell
+powershell -ExecutionPolicy Bypass -File E:\Code\codex-home\scripts\refresh-links.ps1
+```
+
+执行完后，重启 Codex。
+
+## 路径约定
+
+为了跨机器使用，不要把当前电脑的绝对路径快照硬编码到说明里。统一使用下面的逻辑表达：
+
+- `codex-home` 仓库推荐本地路径：
+  `E:\Code\codex-home`
+  这是推荐路径，不是强制要求
+
+- 用户家目录：
+  `%USERPROFILE%`
+
+- Codex 主目录：
+  `%USERPROFILE%\.codex`
+
+- agents skills 目录：
+  `%USERPROFILE%\.agents\skills`
+
+## 当前这套配置的逻辑布局
+
+### 仓库 checkout 位置
+
+- `superpowers`
+  ->
+  `%USERPROFILE%\.codex\superpowers`
+
+- `impeccable`
+  ->
+  `%USERPROFILE%\.codex\vendor\impeccable`
+
+- `vercel-react-best-practices`
+  ->
+  `%USERPROFILE%\.codex\skills\vercel-react-best-practices`
+
+### 暴露给 Codex 的 junction
+
+- `%USERPROFILE%\.agents\skills\superpowers`
+  ->
+  `%USERPROFILE%\.codex\superpowers\skills`
+
+- `%USERPROFILE%\.codex\skills\impeccable`
+  ->
+  `%USERPROFILE%\.codex\vendor\impeccable\.codex\skills\impeccable`
+
+- `%USERPROFILE%\.codex\skills\shape`
+  ->
+  `%USERPROFILE%\.codex\vendor\impeccable\.codex\skills\shape`
+
+- `%USERPROFILE%\.codex\skills\layout`
+  ->
+  `%USERPROFILE%\.codex\vendor\impeccable\.codex\skills\layout`
+
+- `%USERPROFILE%\.codex\skills\adapt`
+  ->
+  `%USERPROFILE%\.codex\vendor\impeccable\.codex\skills\adapt`
+
+- `%USERPROFILE%\.codex\skills\animate`
+  ->
+  `%USERPROFILE%\.codex\vendor\impeccable\.codex\skills\animate`
+
+- `%USERPROFILE%\.codex\skills\audit`
+  ->
+  `%USERPROFILE%\.codex\vendor\impeccable\.codex\skills\audit`
+
+- `%USERPROFILE%\.codex\skills\bolder`
+  ->
+  `%USERPROFILE%\.codex\vendor\impeccable\.codex\skills\bolder`
+
+- `%USERPROFILE%\.codex\skills\clarify`
+  ->
+  `%USERPROFILE%\.codex\vendor\impeccable\.codex\skills\clarify`
+
+- `%USERPROFILE%\.codex\skills\colorize`
+  ->
+  `%USERPROFILE%\.codex\vendor\impeccable\.codex\skills\colorize`
+
+- `%USERPROFILE%\.codex\skills\critique`
+  ->
+  `%USERPROFILE%\.codex\vendor\impeccable\.codex\skills\critique`
+
+- `%USERPROFILE%\.codex\skills\delight`
+  ->
+  `%USERPROFILE%\.codex\vendor\impeccable\.codex\skills\delight`
+
+- `%USERPROFILE%\.codex\skills\distill`
+  ->
+  `%USERPROFILE%\.codex\vendor\impeccable\.codex\skills\distill`
+
+- `%USERPROFILE%\.codex\skills\harden`
+  ->
+  `%USERPROFILE%\.codex\vendor\impeccable\.codex\skills\harden`
+
+- `%USERPROFILE%\.codex\skills\optimize`
+  ->
+  `%USERPROFILE%\.codex\vendor\impeccable\.codex\skills\optimize`
+
+- `%USERPROFILE%\.codex\skills\overdrive`
+  ->
+  `%USERPROFILE%\.codex\vendor\impeccable\.codex\skills\overdrive`
+
+- `%USERPROFILE%\.codex\skills\polish`
+  ->
+  `%USERPROFILE%\.codex\vendor\impeccable\.codex\skills\polish`
+
+- `%USERPROFILE%\.codex\skills\quieter`
+  ->
+  `%USERPROFILE%\.codex\vendor\impeccable\.codex\skills\quieter`
+
+- `%USERPROFILE%\.codex\skills\typeset`
+  ->
+  `%USERPROFILE%\.codex\vendor\impeccable\.codex\skills\typeset`
+
+## 修改配置时的步骤
+
+如果以后要增删 skills：
+
+1. 先改 `config/skills.json`
+2. 运行相应脚本验证
+3. 确认 Codex 能正常发现目标 skills
+4. 提交并推送本仓库
+
+新增 skill 包时优先遵循这些原则：
+
+- 上游仓库独立 clone
+- 通过 junction 暴露给 Codex
+- 不把第三方 skill 内容复制进 `codex-home`
+- 除非没有替代方案，否则不要手改上游 skill 文件
+
+## 备注
+
+- 这套方案是 Windows 优先的，依赖 `mklink /J`
+- `scripts/sync-skills.ps1` 会把它管理的目标路径视为“本仓库接管”，必要时会删除并重建
+- 脚本设计目标是遇到 `git` 或 link 错误时尽早失败
+- 每次同步完成后，最好重启 Codex 以刷新 skill 发现结果
