@@ -12,8 +12,8 @@ If you are an AI agent setting up this machine, follow these rules exactly:
 4. Do not vendor third-party skill contents into this repo.
 5. Keep each third-party skill pack in its own upstream git checkout.
 6. Recreate the active skill directories using Windows junctions, not copied folders.
-7. When updating this setup, edit `config/skills.json`, run `scripts/sync-skills.ps1`, verify the result, then commit this repo.
-8. If setting up a new machine, clone this repo first, then run the sync script, then restart Codex.
+7. When updating this setup, edit `config/skills.json`, run the appropriate wrapper script, verify the result, then commit this repo.
+8. If setting up a new machine, clone this repo first, then run `scripts/bootstrap-machine.ps1`, then restart Codex.
 
 For this repo, the only managed third-party skill packs are:
 
@@ -25,10 +25,22 @@ Preferred setup procedure for an AI agent:
 
 ```powershell
 git clone <codex-home-repo-url> E:\Code\codex-home
-powershell -ExecutionPolicy Bypass -File E:\Code\codex-home\scripts\sync-skills.ps1
+powershell -ExecutionPolicy Bypass -File E:\Code\codex-home\scripts\bootstrap-machine.ps1
 ```
 
 After the script completes, restart Codex so skill discovery refreshes.
+
+For an existing machine where this repo is already present, prefer:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File E:\Code\codex-home\scripts\update-machine.ps1
+```
+
+If only the managed junctions need to be rebuilt, prefer:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File E:\Code\codex-home\scripts\refresh-links.ps1
+```
 
 ## Overview
 
@@ -38,6 +50,7 @@ This repo is the source of truth for which third-party skills I use across machi
 - where each repo should be cloned locally
 - which directories should be exposed to Codex as active skills
 - a sync script that clones, updates, and recreates the required junctions
+- thin wrapper scripts so humans and AI can run the right action with one command
 
 The goal is:
 
@@ -62,7 +75,16 @@ It intentionally does not manage:
 
 The manifest in [config/skills.json](E:/Code/codex-home/config/skills.json) declares the upstream repos and active links.
 
-The sync script in [scripts/sync-skills.ps1](E:/Code/codex-home/scripts/sync-skills.ps1):
+The core sync script is [scripts/sync-skills.ps1](E:/Code/codex-home/scripts/sync-skills.ps1).
+
+The main entrypoints are:
+
+- [scripts/bootstrap-machine.ps1](E:/Code/codex-home/scripts/bootstrap-machine.ps1) - first-time setup on a new machine
+- [scripts/update-machine.ps1](E:/Code/codex-home/scripts/update-machine.ps1) - pull this repo, then sync skills
+- [scripts/refresh-links.ps1](E:/Code/codex-home/scripts/refresh-links.ps1) - rebuild junctions only
+- [scripts/sync-skills.ps1](E:/Code/codex-home/scripts/sync-skills.ps1) - low-level sync primitive
+
+The core sync script:
 
 1. clones a repo if it is missing
 2. runs `git fetch` + `git pull --ff-only` if it already exists
@@ -112,7 +134,7 @@ This means the real source code for each skill pack stays in its own git checkou
 
 ```powershell
 git clone <your-codex-home-repo-url> E:\Code\codex-home
-powershell -ExecutionPolicy Bypass -File E:\Code\codex-home\scripts\sync-skills.ps1
+powershell -ExecutionPolicy Bypass -File E:\Code\codex-home\scripts\bootstrap-machine.ps1
 ```
 
 Then restart Codex.
@@ -120,8 +142,7 @@ Then restart Codex.
 ### Updating an existing machine
 
 ```powershell
-git -C E:\Code\codex-home pull --ff-only
-powershell -ExecutionPolicy Bypass -File E:\Code\codex-home\scripts\sync-skills.ps1
+powershell -ExecutionPolicy Bypass -File E:\Code\codex-home\scripts\update-machine.ps1
 ```
 
 Then restart Codex if skills changed.
@@ -131,13 +152,13 @@ Then restart Codex if skills changed.
 If upstream repos changed and I want this machine refreshed:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File E:\Code\codex-home\scripts\sync-skills.ps1
+powershell -ExecutionPolicy Bypass -File E:\Code\codex-home\scripts\update-machine.ps1
 ```
 
 If I only want to recreate links without fetching upstream changes:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File E:\Code\codex-home\scripts\sync-skills.ps1 -RefreshLinksOnly
+powershell -ExecutionPolicy Bypass -File E:\Code\codex-home\scripts\refresh-links.ps1
 ```
 
 ## Adding Or Removing Skills
@@ -145,7 +166,7 @@ powershell -ExecutionPolicy Bypass -File E:\Code\codex-home\scripts\sync-skills.
 When changing this setup:
 
 1. Edit [config/skills.json](E:/Code/codex-home/config/skills.json)
-2. Run the sync script locally
+2. Run the appropriate wrapper script locally
 3. Confirm Codex sees the intended skills
 4. Commit and push this repo
 
