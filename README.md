@@ -1,37 +1,32 @@
 # codex-home
 
-用于同步我个人 Codex 家目录配置的仓库，主要管理非官方 skills。
+这是我用来同步 Codex 非官方 skills 配置的仓库。
 
-这个仓库不保存第三方 skill 的源码副本，只保存：
+它不保存第三方 skill 的源码，只保存这套配置本身：装哪些、从哪里装、装到哪里，以及怎么一键恢复。
 
-- 上游仓库来源
-- 本地安装位置
-- 需要暴露给 Codex 的 skill 入口
-- 恢复和更新脚本
+## 管什么
 
-## 管理范围
-
-当前只管理这几个第三方来源：
+目前管理这几个第三方来源：
 
 - `superpowers`
 - `impeccable`
 - `vercel-react-best-practices`
 
-不管理：
+不管理这些内容：
 
 - Codex 官方自带 skills
 - OpenAI curated skills
 
-## 给人看的快速用法
+## 快速用法
 
-### 新机器首次恢复
+### 新电脑首次恢复
 
 ```powershell
-git clone <codex-home 仓库地址> E:\Code\codex-home
+git clone https://github.com/renoir1220/codex-home.git E:\Code\codex-home
 powershell -ExecutionPolicy Bypass -File E:\Code\codex-home\scripts\bootstrap-machine.ps1
 ```
 
-### 已有机器更新
+### 日常更新
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File E:\Code\codex-home\scripts\update-machine.ps1
@@ -45,34 +40,14 @@ powershell -ExecutionPolicy Bypass -File E:\Code\codex-home\scripts\refresh-link
 
 执行完后，重启 Codex。
 
+如果仓库不放在 `E:\Code\codex-home`，把上面的路径换成你自己的即可。
+
 ## 仓库结构
 
-- `config/skills.json`
-  非官方 skills 的唯一配置清单
-- `scripts/bootstrap-machine.ps1`
-  新机器首次恢复
-- `scripts/update-machine.ps1`
-  更新本仓库并同步 skills
-- `scripts/refresh-links.ps1`
-  只重建 junction
-- `scripts/sync-skills.ps1`
-  底层同步脚本
+- `config/skills.json`：这套配置的清单
+- `scripts/`：恢复、更新、重建链接的脚本
+- `AGENTS.md`：给 AI 代理看的详细说明
 
-## 给 AI 的详细说明
+## 给 AI 代理
 
-AI 代理不要只根据 README 自己推断细节，先读：
-
-- [AGENTS.md](E:/Code/codex-home/AGENTS.md)
-
-`AGENTS.md` 里包含：
-
-- 恢复这套配置时的执行规则
-- 路径约定
-- 允许管理的内容和不允许管理的内容
-- 修改配置时的步骤
-
-## 备注
-
-- 这套方案是 Windows 优先的
-- 第三方 skill 仍然来自各自上游 git 仓库
-- 推荐把这个仓库本地放在 `E:\Code\codex-home`
+如果你是 AI 代理，不要只看 README 就开始改动，先读 [AGENTS.md](E:/Code/codex-home/AGENTS.md)。
